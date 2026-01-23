@@ -1,7 +1,9 @@
+import { Loader2 } from 'lucide-react';
+
 function LoadingSpinner() {
     return (
         <div className="loading-state">
-            <div className="loading-spinner"></div>
+            <Loader2 className="animate-spin" size={48} color="var(--accent-primary)" />
             <p>Loading notes...</p>
         </div>
     );

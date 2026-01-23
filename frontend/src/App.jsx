@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { StickyNote } from 'lucide-react';
 import { fetchNotes, createNote, updateNote, deleteNote } from './services/api';
 import NoteForm from './components/NoteForm';
 import NotesList from './components/NotesList';
@@ -84,7 +85,7 @@ function App() {
         <div className="app">
             <div className="container">
                 <header className="header">
-                    <h1> Orbis Notes</h1>
+                    <h1><StickyNote size={32} /> Orbis Notes</h1>
                     <p>Capture your thoughts, ideas, and inspirations</p>
                 </header>
 

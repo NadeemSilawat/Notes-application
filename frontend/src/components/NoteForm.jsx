@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Plus, Loader2 } from 'lucide-react';
 
 function NoteForm({ onSubmit, initialTitle = '', initialDescription = '', submitLabel = 'Add Note' }) {
     const [title, setTitle] = useState(initialTitle);
@@ -56,7 +57,17 @@ function NoteForm({ onSubmit, initialTitle = '', initialDescription = '', submit
                 className="btn btn-primary"
                 disabled={!title.trim() || isSubmitting}
             >
-                {isSubmitting ? '⏳ Saving...' : `➕ ${submitLabel}`}
+                {isSubmitting ? (
+                    <>
+                        <Loader2 className="animate-spin" size={18} />
+                        <span>Saving...</span>
+                    </>
+                ) : (
+                    <>
+                        <Plus size={18} />
+                        <span>{submitLabel}</span>
+                    </>
+                )}
             </button>
         </form>
     );

@@ -131,6 +131,15 @@ body {
   background-clip: text;
   margin-bottom: var(--spacing-sm);
   letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.header h1 svg {
+  color: var(--accent-primary);
+  filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.3));
 }
 
 .header p {
@@ -166,10 +175,6 @@ body {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-}
-
-.note-form-container h2::before {
-  content: '✨';
 }
 
 .note-form {
@@ -295,10 +300,6 @@ body {
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-}
-
-.notes-section h2::before {
-  content: '📝';
 }
 
 .notes-count {
@@ -521,7 +522,7 @@ body {
 }
 
 .error-message::before {
-  content: '⚠️';
+  content: '';
 }
 
 /* ========================================
@@ -637,7 +638,7 @@ body {
 }
 
 .toast-success::before {
-  content: '✅';
+  content: '';
 }
 
 .toast-error {
@@ -645,7 +646,7 @@ body {
 }
 
 .toast-error::before {
-  content: '❌';
+  content: '';
 }
 
 /* ========================================
@@ -737,4 +738,15 @@ body {
 ::selection {
   background: var(--accent-primary);
   color: white;
+}
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
 }

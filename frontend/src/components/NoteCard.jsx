@@ -1,3 +1,5 @@
+import { Pencil, Trash2 } from 'lucide-react';
+
 function NoteCard({ note, onEdit, onDelete, style }) {
     const formatDate = (dateString) => {
         const date = new Date(dateString);
@@ -27,7 +29,7 @@ function NoteCard({ note, onEdit, onDelete, style }) {
                         title="Edit note"
                         aria-label="Edit note"
                     >
-                        ✏️
+                        <Pencil size={18} />
                     </button>
                     <button
                         className="btn btn-icon btn-danger"
@@ -35,7 +37,7 @@ function NoteCard({ note, onEdit, onDelete, style }) {
                         title="Delete note"
                         aria-label="Delete note"
                     >
-                        🗑️
+                        <Trash2 size={18} />
                     </button>
                 </div>
             </div>
