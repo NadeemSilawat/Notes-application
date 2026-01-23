@@ -14,7 +14,12 @@ let nextId = 1;
 const initializeStorage = () => {
     try {
         if (!fs.existsSync(DATA_DIR)) {
-            fs.mkdirSync(DATA_DIR, { recursive: true });
+            // Note: This might fail on Vercel, but we catch it
+            try {
+                fs.mkdirSync(DATA_DIR, { recursive: true });
+            } catch (e) {
+                console.warn('Could not create data directory, likely read-only filesystem');
+            }
         }
 
         if (fs.existsSync(DATA_FILE)) {
@@ -22,8 +27,6 @@ const initializeStorage = () => {
             const data = JSON.parse(fileContent);
             notes = data.notes || [];
             nextId = data.nextId || 1;
-        } else {
-            saveToFile();
         }
     } catch (error) {
         console.error('Error initializing storage:', error.message);
@@ -39,10 +42,10 @@ const saveToFile = () => {
             nextId,
             lastUpdated: new Date().toISOString()
         };
+        // This will likely fail on Vercel, so we just log a warning instead of throwing
         fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf-8');
     } catch (error) {
-        console.error('Error saving to file:', error.message);
-        throw new Error('Failed to save notes to file');
+        console.warn('Note: Persistent storage not available in this environment. Changes will be memory-only.');
     }
 };
 
